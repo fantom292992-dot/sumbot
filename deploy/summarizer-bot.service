@@ -1,0 +1,17 @@
+[Unit]
+Description=Telegram Channel Summarizer Bot (Gemini)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/summarizer-bot
+EnvironmentFile=/opt/summarizer-bot/.env
+ExecStart=/opt/summarizer-bot/.venv/bin/python /opt/summarizer-bot/main.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
